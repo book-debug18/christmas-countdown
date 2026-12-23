@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クリスマスイブ*n</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #102d25, #174b38, #09251d);
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+  overflow: hidden;
+}
+
+main {
+  padding: 40px 20px;
+  width: 90%;
+  max-width: 600px;
+}
+
+h1 {
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: #e8d6a5;
+}
+
+#result {
+  font-size: clamp(35px, 9vw, 65px);
+  font-weight: bold;
+  margin: 45px 0 20px;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 25px #d7b66c;
+}
+
+#date {
+  color: #d5e5d9;
+  font-size: 18px;
+}
+
+.sub {
+  margin-top: 55px;
+  font-size: 13px;
+  color: #a9c3b4;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<main>
+  <h1>🎄 CHRISTMAS COUNTDOWN 🎄</h1>
+  <div id="result"></div>
+  <div id="date"></div>
+  <div class="sub">クリスマスまで、あと少し。</div>
+</main>
+
+<script>
+function update() {
+  const now = new Date();
+
+  const today = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate()
+  );
+
+  let christmas = new Date(
+    now.getFullYear(), 11, 25
+  );
+
+  if (today > christmas) {
+    christmas = new Date(
+      now.getFullYear() + 1, 11, 25
+    );
+  }
+
+  const days = Math.round(
+    (christmas - today) / 86400000
+  );
+
+  let result;
+
+  if (days === 0) {
+    result = "🎅 メリークリスマス！";
+  } else if (days === 1) {
+    result = "クリスマスイブ";
+  } else {
+    result = "クリスマス" + "イブ".repeat(days);
+  }
+
+  document.getElementById("result").textContent = result;
+  document.getElementById("date").textContent =
+    today.getFullYear() + "/" +
+    (today.getMonth() + 1) + "/" +
+    today.getDate();
+}
+
+// 雪を降らせる
+for (let i = 0; i < 35; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = "❄";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = (5 + Math.random() * 10) + "s";
+  snow.style.animationDelay = -Math.random() * 10 + "s";
+  snow.style.opacity = Math.random();
+  document.body.appendChild(snow);
+}
+
+update();
+</script>
+
+</body>
+</html>
